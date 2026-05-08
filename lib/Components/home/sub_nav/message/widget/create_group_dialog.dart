@@ -65,7 +65,7 @@ class _CreateGroupDialogState extends State<CreateGroupDialog> {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 ),
               ),
-              
+
               const SizedBox(height: 20),
               // Divider line
               Divider(
@@ -185,8 +185,8 @@ class _CreateGroupDialogState extends State<CreateGroupDialog> {
             backgroundColor: buttonColor,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
-          child: const Text("Create"),
           onPressed: _createGroup,
+          child: const Text("Create"),
         ),
       ],
     );
@@ -203,6 +203,7 @@ class _CreateGroupDialogState extends State<CreateGroupDialog> {
       'createdAt': FieldValue.serverTimestamp(),
     });
 
+    if (!mounted) return;
     Navigator.pop(context);
   }
 }

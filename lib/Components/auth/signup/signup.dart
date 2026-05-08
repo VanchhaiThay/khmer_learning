@@ -46,6 +46,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
         "created_at": FieldValue.serverTimestamp(),
       });
 
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Account created successfully!")),
       );
@@ -64,6 +66,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
       } else if (e.code == "weak-password") {
         message = "Password is too weak.";
       }
+
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),
@@ -96,7 +100,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 20,
                     spreadRadius: 2,
                     offset: const Offset(0, 8),

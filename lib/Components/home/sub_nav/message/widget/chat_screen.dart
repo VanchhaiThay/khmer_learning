@@ -122,6 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     'editedAt': FieldValue.serverTimestamp(),
                   });
                 }
+                if (!ctx.mounted) return;
                 Navigator.pop(ctx);
               },
               child: const Text("Save")),
@@ -140,6 +141,8 @@ class _ChatScreenState extends State<ChatScreen> {
     for (var doc in messagesSnapshot.docs) {
       await doc.reference.delete();
     }
+
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("All messages deleted")),
@@ -160,6 +163,8 @@ class _ChatScreenState extends State<ChatScreen> {
         .collection('friends')
         .doc(currentUser.uid)
         .delete();
+
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("Friend removed")),

@@ -47,22 +47,6 @@ class MessageBubble extends StatelessWidget {
     final bgColor = isMe ? Colors.deepPurpleAccent : Colors.grey[300];
     final textColor = isMe ? Colors.white : Colors.black87;
 
-    // Original timestamp
-    String time = "";
-    if (message['timestamp'] != null) {
-      final dt = (message['timestamp'] as dynamic).toDate();
-      time =
-          "${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
-    }
-
-    // Edited timestamp
-    String editedTime = "";
-    if (message['editedAt'] != null) {
-      final dt = (message['editedAt'] as dynamic).toDate();
-      editedTime =
-          "Edited: ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
-    }
-
 return FutureBuilder<String>(
   future: _getSenderName(),
   builder: (context, snapshot) {
@@ -126,7 +110,7 @@ return FutureBuilder<String>(
                   Text(
                     senderName,
                     style: TextStyle(
-                      color: textColor.withOpacity(0.8),
+                      color: textColor.withValues(alpha: 0.8),
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -140,7 +124,7 @@ return FutureBuilder<String>(
                   Text(
                     displayTime, // Only show the edited time if exists
                     style: TextStyle(
-                      color: textColor.withOpacity(0.7),
+                      color: textColor.withValues(alpha: 0.7),
                       fontSize: 10,
                       fontStyle: message['editedAt'] != null
                           ? FontStyle.italic

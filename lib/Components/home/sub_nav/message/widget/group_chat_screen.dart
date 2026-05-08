@@ -124,6 +124,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                     'editedAt': FieldValue.serverTimestamp(),
                   });
                 }
+                if (!ctx.mounted) return;
                 Navigator.pop(ctx);
               },
               child: const Text("Save")),
@@ -141,6 +142,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     for (var doc in snapshot.docs) {
       await doc.reference.delete();
     }
+    if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text("All messages deleted")));
   }
@@ -186,6 +188,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         };
       }));
 
+      if (!mounted) return;
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -223,7 +226,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         ),
       );
     } catch (e) {
-      print("Error fetching members: $e");
+      debugPrint("Error fetching members: $e");
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Failed to load group members")),
       );
@@ -254,6 +258,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
       List<String> selectedUids = [];
 
+      if (!mounted) return;
       showDialog(
         context: context,
         builder: (ctx) => StatefulBuilder(
@@ -322,7 +327,9 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                     }
                   }
 
+                  if (!ctx.mounted) return;
                   Navigator.pop(ctx);
+                  if (!mounted) return;
                   if (selectedUids.isNotEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text("${selectedUids.length} member(s) added")),
@@ -336,7 +343,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         ),
       );
     } catch (e) {
-      print("Error adding members: $e");
+      debugPrint("Error adding members: $e");
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Failed to add members")),
       );
@@ -526,7 +534,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                                 style: TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.bold,
-                                                  color: textColor.withOpacity(0.8),
+                                                  color: textColor.withValues(alpha: 0.8),
                                                 ),
                                               ),
                                             if (!isMe) const SizedBox(height: 4),
@@ -544,7 +552,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                                   : _formatTimestamp(msgData['timestamp']),
                                               style: TextStyle(
                                                 fontSize: 10,
-                                                color: textColor.withOpacity(0.6),
+                                                color: textColor.withValues(alpha: 0.6),
                                               ),
                                             ),
                                           ],

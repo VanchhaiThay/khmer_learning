@@ -19,7 +19,7 @@ class BotHintBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark ? Colors.grey[800] : Colors.white,
             borderRadius: BorderRadius.circular(20),
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 6, offset: const Offset(0, 5))],
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 6, offset: const Offset(0, 5))],
           ),
           child: Text(
             "Hi! How can I help you?",
