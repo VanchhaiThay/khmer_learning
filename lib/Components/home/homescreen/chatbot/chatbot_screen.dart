@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'dart:async';
 
 class ChatBotScreen extends StatefulWidget {
+  const ChatBotScreen({super.key});
+
   @override
   State<ChatBotScreen> createState() => _ChatScreenState();
 }

@@ -108,6 +108,7 @@ class _ClassScreenState extends State<ClassScreen> {
               title: const Text("Logout"),
               onTap: () async {
                 await FirebaseAuth.instance.signOut();
+                if (!context.mounted) return;
                 Navigator.pushNamedAndRemoveUntil(
                     context, '/login', (_) => false);
               },

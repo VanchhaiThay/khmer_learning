@@ -37,6 +37,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
     } else {
       // Submit survey to Firestore
       await _submitSurvey();
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const LoginScreen()),
@@ -67,9 +68,10 @@ class _SurveyScreenState extends State<SurveyScreen> {
       // Save to Firestore collection "Surveys"
       await FirebaseFirestore.instance.collection('Surveys').add(data);
 
-      print("Survey saved successfully!");
+      debugPrint("Survey saved successfully!");
     } catch (e) {
-      print("Error saving survey: $e");
+      debugPrint("Error saving survey: $e");
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Failed to submit survey.")),
       );
@@ -159,7 +161,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
                     border: Border.all(
                       color: selected ? const Color(0xff00a78e) : Colors.grey.shade300,
                     ),
-                    color: selected ? const Color(0xff00a78e).withOpacity(0.08) : Colors.white,
+                    color: selected ? const Color(0xff00a78e).withValues(alpha: 0.08) : Colors.white,
                   ),
                   child: RadioListTile(
                     value: opt,
@@ -306,7 +308,7 @@ class _BirthdayPickerState extends State<BirthdayPicker> {
                         height: 40,
                         margin: const EdgeInsets.symmetric(horizontal: 10),
                         decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.15),
+                          color: Colors.grey.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -337,7 +339,7 @@ class _BirthdayPickerState extends State<BirthdayPicker> {
           ),
         );
       },
-    ); 
+    );
   }
 
   Widget _picker({required List<String> items, required int index, required Function(int) onChanged}) {

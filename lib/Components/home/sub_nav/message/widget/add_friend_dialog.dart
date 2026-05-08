@@ -59,6 +59,8 @@ class AddFriendDialog extends StatelessWidget {
                         .doc(friendUid)
                         .get();
 
+                    if (!context.mounted) return;
+
                     if (!friendDoc.exists) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text("User UID not found")),
@@ -104,6 +106,8 @@ class AddFriendDialog extends StatelessWidget {
                     if (!(await chatDocRef.get()).exists) {
                       await chatDocRef.set({'users': chatIdList});
                     }
+
+                    if (!context.mounted) return;
 
                     Navigator.pop(context);
 

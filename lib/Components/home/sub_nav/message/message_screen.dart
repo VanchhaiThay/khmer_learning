@@ -148,8 +148,6 @@ class _MessageScreenState extends State<MessageScreen> {
     final cardColor = isDarkMode ? Colors.grey.shade900 : Colors.white;
     final textColor = isDarkMode ? Colors.white : Colors.black87;
     final subTextColor = isDarkMode ? Colors.white70 : Colors.black54;
-    final searchBackground = isDarkMode ? Colors.grey.shade800 : Colors.white;
-    final searchTextColor = isDarkMode ? Colors.white : Colors.black87;
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -223,6 +221,7 @@ class _MessageScreenState extends State<MessageScreen> {
               title: const Text("Logout"),
               onTap: () async {
                 await FirebaseAuth.instance.signOut();
+                if (!context.mounted) return;
                 Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
               },
             ),

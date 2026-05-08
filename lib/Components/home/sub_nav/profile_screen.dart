@@ -39,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
+                        color: Colors.black.withValues(alpha: 0.15),
                         blurRadius: 12,
                         offset: const Offset(0, 6),
                       ),
@@ -121,7 +121,7 @@ class ProfileScreen extends StatelessWidget {
                       themeNotifier.value =
                           value ? ThemeMode.dark : ThemeMode.light;
                     },
-                    activeColor: Colors.deepPurpleAccent,
+                    activeThumbColor: Colors.deepPurpleAccent,
                   ),
                 ),
 
@@ -168,9 +168,11 @@ class ProfileScreen extends StatelessWidget {
                     onPressed: () async {
                       try {
                         await FirebaseAuth.instance.signOut();
+                        if (!context.mounted) return;
                         Navigator.of(context)
                             .pushNamedAndRemoveUntil('/login', (route) => false);
                       } catch (e) {
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text("Error logging out: $e")),
                         );
